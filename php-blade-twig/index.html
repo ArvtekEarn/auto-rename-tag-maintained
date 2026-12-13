@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto rename tag in PHP, Blade, Twig, ERB, Razor and Jinja files in VS Code</title>
+<meta name="description" content="VS Code&#x27;s built-in tag renaming works in HTML only, not in .php, .blade.php, Twig, ERB or Razor files. Auto Rename Tag (Maintained) pairs tags there and skips &lt;?php ?&gt;, {{ }}, {% %} and &lt;% %&gt; blocks.">
+<link rel="canonical" href="https://arvtekearn.github.io/auto-rename-tag-maintained/php-blade-twig/">
+<meta property="og:type" content="article"><meta property="og:title" content="Auto rename tag in PHP, Blade, Twig, ERB, Razor and Jinja files in VS Code">
+<meta property="og:description" content="VS Code&#x27;s built-in tag renaming works in HTML only, not in .php, .blade.php, Twig, ERB or Razor files. Auto Rename Tag (Maintained) pairs tags there and skips &lt;?php ?&gt;, {{ }}, {% %} and &lt;% %&gt; blocks."><meta property="og:url" content="https://arvtekearn.github.io/auto-rename-tag-maintained/php-blade-twig/">
+<style>
+:root{--fg:#1d2330;--mut:#5b6475;--acc:#1e5aa8;--bg:#fff;--code:#f4f5f8;--bd:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e8ee;--mut:#9aa3b5;--acc:#6ea8ff;--bg:#12151c;--code:#1c212b;--bd:#2a303c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding-top:18px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+header a.brand{font-weight:700;color:var(--fg);text-decoration:none}
+nav{font-size:14px;margin-top:6px}nav a{margin-right:12px;white-space:nowrap;display:inline-block}
+a{color:var(--acc)}h1{font-size:1.9em;line-height:1.25;margin:.8em 0 .4em}h2{margin-top:1.6em}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}code{background:var(--code);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.lead{font-size:1.1em;color:var(--mut)}.help{border-left:4px solid var(--acc);padding:6px 12px;background:var(--code);border-radius:4px}
+.cta a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none}
+blockquote{margin:0;padding:4px 14px;border-left:4px solid var(--bd);color:var(--mut)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--bd);margin-top:40px;padding-top:12px;padding-bottom:30px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Auto rename tag in PHP, Blade, Twig, ERB, Razor and Jinja files in VS Code", "description": "VS Code's built-in tag renaming works in HTML only, not in .php, .blade.php, Twig, ERB or Razor files. Auto Rename Tag (Maintained) pairs tags there and skips <?php ?>, {{ }}, {% %} and <% %> blocks.", "url": "https://arvtekearn.github.io/auto-rename-tag-maintained/php-blade-twig/", "dateModified": "2026-12-13"}</script>
+</head><body>
+<header><a class="brand" href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Auto Rename Tag (Maintained)</a><nav><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Home</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/undo-redo-broken/">Undo broken</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/high-cpu/">High CPU</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/php-blade-twig/">PHP / Blade / Twig</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/svelte-astro-vue-jsx/">Svelte / Astro / Vue / JSX</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/multi-line-tags/">Multi-line tags</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/cursor-vscodium-open-vsx/">Cursor / VSCodium</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/linked-editing-vs-auto-rename-tag/">Built-in vs extension</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/faq/">FAQ</a></nav></header>
+<main>
+
+<h1>Rename HTML tags in PHP, Blade, Twig and other templates</h1>
+<p class="lead">VS Code renames the closing tag for you in <code>.html</code> files (once you switch on
+<code>editor.linkedEditing</code>), but not in a <code>.php</code> file, a Blade view or a Twig template: those are
+different language modes. The original extension's users asked for it too: &ldquo;Add support for php blade
+files&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/628">#628</a>), &ldquo;Extension renaming incorrect tag in PHP file&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/54">#54</a>), &ldquo;it doesn't work
+on .erb files&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/41">#41</a>), &ldquo;Incorrect tag parsing with ERB&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/465">#465</a>).</p>
+<h2>What the maintained version does</h2>
+<p>It pairs the tags itself in these language modes (setting <code>autoRenameTag.languages</code>), and treats
+template code as code, not as tags:</p>
+<table>
+<tr><th>Language</th><th>Skipped correctly</th></tr>
+<tr><td>PHP</td><td><code>&lt;?php &hellip; ?&gt;</code>, <code>&lt;?= ?&gt;</code>, also inside tags and attributes; a <code>'&lt;span&gt;'</code> string inside PHP is not a tag</td></tr>
+<tr><td>Blade</td><td><code>{{ }}</code>, <code>{!! !!}</code>, <code>{{-- --}}</code> comments</td></tr>
+<tr><td>Twig, Jinja, Django, Nunjucks, Liquid</td><td><code>{{ }}</code>, <code>{% %}</code>, <code>{# #}</code></td></tr>
+<tr><td>ERB, EJS, ASP, JSP</td><td><code>&lt;% %&gt;</code>, <code>&lt;%= %&gt;</code></td></tr>
+<tr><td>Razor, Go templates, Templ, HEEx, Edge, Latte, Smarty, Thymeleaf&hellip;</td><td>see the language list in the settings</td></tr>
+</table>
+<p>A real-VS Code test renames <code>&lt;div class="card"&gt;</code> to <code>&lt;section&gt;</code> in a PHP file with
+<code>&lt;?php echo '&lt;span&gt;'; ?&gt;</code> inside, checks the closing tag follows, the string is untouched, and
+undo keeps both in step.</p>
+<h2>Language not listed?</h2>
+<p>Add its language id (bottom-right of the status bar, or <em>Change Language Mode</em>) to
+<code>autoRenameTag.languages</code>:</p>
+<pre><code>"autoRenameTag.languages": ["php", "blade", "twig", "my-template-lang"]</code></pre>
+<p>If you set the original's <code>auto-rename-tag.activationOnLanguage</code>, it is read when
+<code>autoRenameTag.languages</code> is unset.</p>
+
+<h2>Install</h2>
+<ul>
+<li><strong>VS Code</strong>: <a href="https://marketplace.visualstudio.com/items?itemName=arvtekearn.auto-rename-tag-maintained">Visual Studio Marketplace</a>, or Quick Open (<code>Ctrl+P</code> / <code>Cmd+P</code>) and paste <code>ext install arvtekearn.auto-rename-tag-maintained</code>.</li>
+<li><strong>Cursor, VSCodium, Windsurf, Gitpod, Eclipse Theia</strong>: <a href="https://open-vsx.org/extension/arvtekearn/auto-rename-tag-maintained">Open VSX</a>
+(search &ldquo;Auto Rename Tag (Maintained)&rdquo; in the Extensions view), or <code>codium --install-extension arvtekearn.auto-rename-tag-maintained</code>.</li>
+</ul>
+<p>Then disable the original <strong>Auto Rename Tag</strong> (<code>formulahendry.auto-rename-tag</code>): with both enabled, a tag can be renamed twice.
+The fork offers to show it to you once. Your existing configuration keeps working.</p>
+
+
+<p class="help"><strong>Something not working?</strong> Open an issue on <a href="https://github.com/ArvtekEarn/auto-rename-tag-maintained/issues/new">GitHub</a> with a code sample and your settings: it gets read and answered.</p>
+</main>
+<footer>MIT. Rewrite of Auto Rename Tag &copy; Jun Han. Not affiliated with Microsoft or the original authors. Updated 2026-12-13.
+<a href="https://github.com/ArvtekEarn/auto-rename-tag-maintained">Source</a> &middot; <a href="https://marketplace.visualstudio.com/items?itemName=arvtekearn.auto-rename-tag-maintained">Marketplace</a> &middot; <a href="https://open-vsx.org/extension/arvtekearn/auto-rename-tag-maintained">Open VSX</a>
+&middot; Other maintained forks: <a href="https://arvtekearn.github.io/doxygen-comments-maintained/">Doxygen Comment Generator (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/autodocstring-maintained/">autoDocstring (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/import-cost-maintained/">Import Cost (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/bash-debug-maintained/">Bash Debug (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/codemetrics-maintained/">CodeMetrics (Maintained)</a></footer>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Rename Tag doesn&#x27;t rename multi-line tags (attributes on several lines): fix</title>
+<meta name="description" content="Renaming &lt;View with attributes on the next lines doesn&#x27;t rename &lt;/View&gt;? Issue #19, the most upvoted on Auto Rename Tag. The maintained version pairs multi-line start tags, &gt; in attribute values and nested same-name tags.">
+<link rel="canonical" href="https://arvtekearn.github.io/auto-rename-tag-maintained/multi-line-tags/">
+<meta property="og:type" content="article"><meta property="og:title" content="Auto Rename Tag doesn&#x27;t rename multi-line tags (attributes on several lines): fix">
+<meta property="og:description" content="Renaming &lt;View with attributes on the next lines doesn&#x27;t rename &lt;/View&gt;? Issue #19, the most upvoted on Auto Rename Tag. The maintained version pairs multi-line start tags, &gt; in attribute values and nested same-name tags."><meta property="og:url" content="https://arvtekearn.github.io/auto-rename-tag-maintained/multi-line-tags/">
+<style>
+:root{--fg:#1d2330;--mut:#5b6475;--acc:#1e5aa8;--bg:#fff;--code:#f4f5f8;--bd:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e8ee;--mut:#9aa3b5;--acc:#6ea8ff;--bg:#12151c;--code:#1c212b;--bd:#2a303c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding-top:18px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+header a.brand{font-weight:700;color:var(--fg);text-decoration:none}
+nav{font-size:14px;margin-top:6px}nav a{margin-right:12px;white-space:nowrap;display:inline-block}
+a{color:var(--acc)}h1{font-size:1.9em;line-height:1.25;margin:.8em 0 .4em}h2{margin-top:1.6em}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}code{background:var(--code);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.lead{font-size:1.1em;color:var(--mut)}.help{border-left:4px solid var(--acc);padding:6px 12px;background:var(--code);border-radius:4px}
+.cta a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none}
+blockquote{margin:0;padding:4px 14px;border-left:4px solid var(--bd);color:var(--mut)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--bd);margin-top:40px;padding-top:12px;padding-bottom:30px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Auto Rename Tag doesn't rename multi-line tags (attributes on several lines): fix", "description": "Renaming <View with attributes on the next lines doesn't rename </View>? Issue #19, the most upvoted on Auto Rename Tag. The maintained version pairs multi-line start tags, > in attribute values and nested same-name tags.", "url": "https://arvtekearn.github.io/auto-rename-tag-maintained/multi-line-tags/", "dateModified": "2026-12-13"}</script>
+</head><body>
+<header><a class="brand" href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Auto Rename Tag (Maintained)</a><nav><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Home</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/undo-redo-broken/">Undo broken</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/high-cpu/">High CPU</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/php-blade-twig/">PHP / Blade / Twig</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/svelte-astro-vue-jsx/">Svelte / Astro / Vue / JSX</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/multi-line-tags/">Multi-line tags</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/cursor-vscodium-open-vsx/">Cursor / VSCodium</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/linked-editing-vs-auto-rename-tag/">Built-in vs extension</a><a href="https://arvtekearn.github.io/auto-rename-tag-maintained/faq/">FAQ</a></nav></header>
+<main>
+
+<h1>Multi-line start tags</h1>
+<p class="lead">&ldquo;Does not handle multi-line starting tags&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/19">#19</a>) is the most upvoted issue of the
+original extension, open since January 2017. Similar reports: &ldquo;Extension bug in multiline tag&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/516">#516</a>),
+&ldquo;Line feed on opening tag doesn't edit a closing tag&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/520">#520</a>), &ldquo;Doesn't seem to work when it
+stumbles into a newline&rdquo; (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/68">#68</a>).</p>
+<pre><code>&lt;button
+  type="button"
+  class="btn primary"
+  disabled
+&gt;
+  Save
+&lt;/button&gt;</code></pre>
+<p>Formatters such as Prettier put long start tags on several lines, so this is the common case, not an edge case.</p>
+<h2>What the maintained version handles</h2>
+<ul>
+<li>Start tags over any number of lines, with any attributes.</li>
+<li><code>&gt;</code> inside quoted values: <code>&lt;a title="1 &gt; 0"&gt;</code>, <code>data-x="&lt;b&gt;"</code>.</li>
+<li>Nested tags of the same name: renaming the outer <code>&lt;div&gt;</code> renames the outer
+<code>&lt;/div&gt;</code>, not the first one it meets (<a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/16">#16</a>).</li>
+<li>Void elements (<code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>), self-closing tags, implicitly closed
+<code>&lt;li&gt;</code> and <code>&lt;p&gt;</code>, fragments <code>&lt;&gt;&lt;/&gt;</code>, comments and CDATA.</li>
+<li>Names with dots, dashes, colons and non-ASCII letters: <code>&lt;my-card&gt;</code>, <code>&lt;svg:path&gt;</code>,
+<code>&lt;Path::To::Component&gt;</code> (Ember, <a href="https://github.com/formulahendry/vscode-auto-rename-tag/issues/637">#637</a>).</li>
+</ul>
+<p>Each of these is a unit test; #19, #16 and #637 are also checked by typing into a real VS Code. (On VS Code 1.150
+the original passed our simple #19 case too; the reports above came from more complex markup.)</p>
+
+<h2>Install</h2>
+<ul>
+<li><strong>VS Code</strong>: <a href="https://marketplace.visualstudio.com/items?itemName=arvtekearn.auto-rename-tag-maintained">Visual Studio Marketplace</a>, or Quick Open (<code>Ctrl+P</code> / <code>Cmd+P</code>) and paste <code>ext install arvtekearn.auto-rename-tag-maintained</code>.</li>
+<li><strong>Cursor, VSCodium, Windsurf, Gitpod, Eclipse Theia</strong>: <a href="https://open-vsx.org/extension/arvtekearn/auto-rename-tag-maintained">Open VSX</a>
+(search &ldquo;Auto Rename Tag (Maintained)&rdquo; in the Extensions view), or <code>codium --install-extension arvtekearn.auto-rename-tag-maintained</code>.</li>
+</ul>
+<p>Then disable the original <strong>Auto Rename Tag</strong> (<code>formulahendry.auto-rename-tag</code>): with both enabled, a tag can be renamed twice.
+The fork offers to show it to you once. Your existing configuration keeps working.</p>
+
+
+<p class="help"><strong>Something not working?</strong> Open an issue on <a href="https://github.com/ArvtekEarn/auto-rename-tag-maintained/issues/new">GitHub</a> with a code sample and your settings: it gets read and answered.</p>
+</main>
+<footer>MIT. Rewrite of Auto Rename Tag &copy; Jun Han. Not affiliated with Microsoft or the original authors. Updated 2026-12-13.
+<a href="https://github.com/ArvtekEarn/auto-rename-tag-maintained">Source</a> &middot; <a href="https://marketplace.visualstudio.com/items?itemName=arvtekearn.auto-rename-tag-maintained">Marketplace</a> &middot; <a href="https://open-vsx.org/extension/arvtekearn/auto-rename-tag-maintained">Open VSX</a>
+&middot; Other maintained forks: <a href="https://arvtekearn.github.io/doxygen-comments-maintained/">Doxygen Comment Generator (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/autodocstring-maintained/">autoDocstring (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/import-cost-maintained/">Import Cost (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/bash-debug-maintained/">Bash Debug (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/codemetrics-maintained/">CodeMetrics (Maintained)</a></footer>
+</body></html>
