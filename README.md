@@ -20,6 +20,8 @@ Jun Han (26 million installs, last release February 2022). Same job, new engine:
 
 ![Renaming a tag in a PHP file](images/demo.png)
 
+Docs and answers to common questions (undo, CPU, PHP/Blade, Svelte/Astro, built-in linked editing): https://arvtekearn.github.io/auto-rename-tag-maintained/
+
 ## Install
 
 Search for "Auto Rename Tag (Maintained)" in the Extensions view (VS Code, Cursor, VSCodium, Windsurf), or
