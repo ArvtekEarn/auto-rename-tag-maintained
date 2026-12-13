@@ -1,0 +1,32 @@
+{
+    "name": "lang-stub",
+    "displayName": "Test-only language ids (svelte, astro)",
+    "description": "Registers the language ids the Svelte / Astro extensions would provide, so the e2e runs without them.",
+    "publisher": "arvtekearn-test",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.82.0"
+    },
+    "contributes": {
+        "languages": [
+            {
+                "id": "svelte",
+                "extensions": [
+                    ".svelte"
+                ]
+            },
+            {
+                "id": "astro",
+                "extensions": [
+                    ".astro"
+                ]
+            }
+        ]
+    },
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": true
+        },
+        "virtualWorkspaces": true
+    }
+}

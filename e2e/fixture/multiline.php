@@ -1,0 +1,6 @@
+<div
+  class="a"
+  id="b"
+>
+  <span>x</span>
+</div>

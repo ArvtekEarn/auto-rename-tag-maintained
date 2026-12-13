@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="44" fill="#1f2a44"/>
+  <text x="128" y="112" font-family="DejaVu Sans Mono, monospace" font-size="62" font-weight="bold" fill="#7fd1ff" text-anchor="middle">&lt;div&gt;</text>
+  <text x="128" y="196" font-family="DejaVu Sans Mono, monospace" font-size="62" font-weight="bold" fill="#ffd166" text-anchor="middle">&lt;/div&gt;</text>
+  <path d="M196 120 q30 18 0 44" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M186 156 l12 10 l4 -15" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

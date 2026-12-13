@@ -1,0 +1,6 @@
+{
+    "[xml]": { "editor.linkedEditing": false },
+    "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
+    "editor.suggestOnTriggerCharacters": false,
+    "html.autoClosingTags": false
+}

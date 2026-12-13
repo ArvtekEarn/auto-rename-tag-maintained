@@ -1,0 +1,284 @@
+{
+    "name": "auto-rename-tag-maintained",
+    "displayName": "Auto Rename Tag (Maintained)",
+    "description": "Rename the closing tag as you rename the opening one, in PHP, Blade, Twig, Svelte, Astro, Vue, XML, Markdown, ERB, Razor, Jinja, Liquid and HTML/JSX. Maintained rewrite of Auto Rename Tag on VS Code's linked editing: undo works, no CPU spikes, multi-line tags, on Open VSX (Cursor, VSCodium, Windsurf).",
+    "version": "1.0.0",
+    "publisher": "arvtekearn",
+    "author": {
+        "name": "ArvtekEarn"
+    },
+    "license": "MIT",
+    "icon": "images/icon.png",
+    "engines": {
+        "vscode": "^1.82.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/ArvtekEarn/auto-rename-tag-maintained.git"
+    },
+    "bugs": {
+        "url": "https://github.com/ArvtekEarn/auto-rename-tag-maintained/issues"
+    },
+    "keywords": [
+        "auto rename tag",
+        "rename tag",
+        "linked editing",
+        "html",
+        "xml",
+        "php",
+        "blade",
+        "svelte",
+        "astro",
+        "vue",
+        "twig",
+        "jsx",
+        "tag"
+    ],
+    "categories": [
+        "Other",
+        "Programming Languages"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "configuration": {
+            "type": "object",
+            "title": "Auto Rename Tag (Maintained)",
+            "properties": {
+                "autoRenameTag.languages": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [
+                        "html",
+                        "handlebars",
+                        "php",
+                        "blade",
+                        "twig",
+                        "html.twig",
+                        "django-html",
+                        "jinja",
+                        "jinja-html",
+                        "nunjucks",
+                        "njk",
+                        "liquid",
+                        "svelte",
+                        "astro",
+                        "vue",
+                        "vue-html",
+                        "xml",
+                        "xsl",
+                        "svg",
+                        "markdown",
+                        "mdx",
+                        "erb",
+                        "html.erb",
+                        "ejs",
+                        "aspnetcorerazor",
+                        "razor",
+                        "jsp",
+                        "gohtml",
+                        "go-template",
+                        "templ",
+                        "html-eex",
+                        "heex",
+                        "edge",
+                        "wxml",
+                        "mjml",
+                        "volt",
+                        "smarty",
+                        "latte",
+                        "freemarker",
+                        "ftl",
+                        "velocity",
+                        "thymeleaf",
+                        "htmldjango",
+                        "jinja2"
+                    ],
+                    "scope": "window",
+                    "markdownDescription": "Language ids where this extension pairs tags itself. In HTML and Handlebars it works next to VS Code's own tag renaming and also keeps renaming after you delete the whole name. JSX and TSX are left to VS Code (this extension turns that on). If unset, the original extension's `auto-rename-tag.activationOnLanguage` is used when it lists languages."
+                },
+                "autoRenameTag.mode": {
+                    "type": "string",
+                    "enum": [
+                        "auto",
+                        "linked",
+                        "classic",
+                        "off"
+                    ],
+                    "default": "auto",
+                    "scope": "language-overridable",
+                    "enumDescriptions": [
+                        "Linked editing where `editor.linkedEditing` is on (the default this extension sets), the classic rename elsewhere",
+                        "Only VS Code linked editing",
+                        "Only the classic rename after each keystroke (as the original extension did), merged into the same undo step",
+                        "Do nothing"
+                    ],
+                    "markdownDescription": "How the paired tag is renamed."
+                }
+            }
+        },
+        "configurationDefaults": {
+            "[html]": {
+                "editor.linkedEditing": true
+            },
+            "[handlebars]": {
+                "editor.linkedEditing": true
+            },
+            "[javascriptreact]": {
+                "editor.linkedEditing": true
+            },
+            "[typescriptreact]": {
+                "editor.linkedEditing": true
+            },
+            "[php]": {
+                "editor.linkedEditing": true
+            },
+            "[blade]": {
+                "editor.linkedEditing": true
+            },
+            "[twig]": {
+                "editor.linkedEditing": true
+            },
+            "[django-html]": {
+                "editor.linkedEditing": true
+            },
+            "[jinja]": {
+                "editor.linkedEditing": true
+            },
+            "[jinja-html]": {
+                "editor.linkedEditing": true
+            },
+            "[nunjucks]": {
+                "editor.linkedEditing": true
+            },
+            "[njk]": {
+                "editor.linkedEditing": true
+            },
+            "[liquid]": {
+                "editor.linkedEditing": true
+            },
+            "[svelte]": {
+                "editor.linkedEditing": true
+            },
+            "[astro]": {
+                "editor.linkedEditing": true
+            },
+            "[vue]": {
+                "editor.linkedEditing": true
+            },
+            "[vue-html]": {
+                "editor.linkedEditing": true
+            },
+            "[xml]": {
+                "editor.linkedEditing": true
+            },
+            "[xsl]": {
+                "editor.linkedEditing": true
+            },
+            "[svg]": {
+                "editor.linkedEditing": true
+            },
+            "[markdown]": {
+                "editor.linkedEditing": true
+            },
+            "[mdx]": {
+                "editor.linkedEditing": true
+            },
+            "[erb]": {
+                "editor.linkedEditing": true
+            },
+            "[ejs]": {
+                "editor.linkedEditing": true
+            },
+            "[aspnetcorerazor]": {
+                "editor.linkedEditing": true
+            },
+            "[razor]": {
+                "editor.linkedEditing": true
+            },
+            "[jsp]": {
+                "editor.linkedEditing": true
+            },
+            "[gohtml]": {
+                "editor.linkedEditing": true
+            },
+            "[go-template]": {
+                "editor.linkedEditing": true
+            },
+            "[templ]": {
+                "editor.linkedEditing": true
+            },
+            "[html-eex]": {
+                "editor.linkedEditing": true
+            },
+            "[heex]": {
+                "editor.linkedEditing": true
+            },
+            "[edge]": {
+                "editor.linkedEditing": true
+            },
+            "[wxml]": {
+                "editor.linkedEditing": true
+            },
+            "[mjml]": {
+                "editor.linkedEditing": true
+            },
+            "[volt]": {
+                "editor.linkedEditing": true
+            },
+            "[smarty]": {
+                "editor.linkedEditing": true
+            },
+            "[latte]": {
+                "editor.linkedEditing": true
+            },
+            "[freemarker]": {
+                "editor.linkedEditing": true
+            },
+            "[ftl]": {
+                "editor.linkedEditing": true
+            },
+            "[velocity]": {
+                "editor.linkedEditing": true
+            },
+            "[thymeleaf]": {
+                "editor.linkedEditing": true
+            },
+            "[htmldjango]": {
+                "editor.linkedEditing": true
+            },
+            "[jinja2]": {
+                "editor.linkedEditing": true
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run lint && npm run build",
+        "lint": "tsc --project tsconfig.json --noEmit",
+        "build": "node build.mjs",
+        "test": "mocha -r ts-node/register \"test/**/*.test.ts\"",
+        "e2e": "node e2e/run.js",
+        "package": "vsce package --no-dependencies"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "^20.19.0",
+        "@types/vscode": "~1.82.0",
+        "@vscode/test-electron": "^2.5.2",
+        "@vscode/vsce": "^3.9.2",
+        "esbuild": "^0.24.2",
+        "mocha": "^10.8.2",
+        "ts-node": "^10.9.2",
+        "typescript": "~6.0.3"
+    },
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": true
+        },
+        "virtualWorkspaces": true
+    }
+}
