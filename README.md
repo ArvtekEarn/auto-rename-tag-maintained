@@ -45,6 +45,10 @@ With linked editing off for a language listed in `autoRenameTag.languages`, the 
 classic rename (the partner tag is renamed after each keystroke, in the same undo step). Set
 `"autoRenameTag.mode": "off"` for that language to stop that too.
 
+## Support
+
+Free and open source, and it stays free. If it saves you time, you can [chip in what you like](https://arvtek.gumroad.com/l/support) (pay what you want): it pays for the fixes and for testing each new VS Code release.
+
 ## Not affiliated
 
 Independent, community-maintained. Not affiliated with Jun Han, the original extension, or Microsoft. Issues and

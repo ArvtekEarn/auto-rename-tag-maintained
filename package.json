@@ -2,8 +2,9 @@
     "name": "auto-rename-tag-maintained",
     "displayName": "Auto Rename Tag (Maintained)",
     "description": "Rename the closing tag as you rename the opening one, in PHP, Blade, Twig, Svelte, Astro, Vue, XML, Markdown, ERB, Razor, Jinja, Liquid and HTML/JSX. Maintained rewrite of Auto Rename Tag on VS Code's linked editing: undo works, no CPU spikes, multi-line tags, on Open VSX (Cursor, VSCodium, Windsurf).",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "publisher": "arvtekearn",
+    "sponsor": { "url": "https://arvtek.gumroad.com/l/support" },
     "author": {
         "name": "ArvtekEarn"
     },

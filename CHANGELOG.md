@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-15)
+
+- The Sponsor link (VS Code Extensions view, Marketplace, Open VSX) and the README point to a pay-what-you-want support page: https://arvtek.gumroad.com/l/support. No code change.
+
 ## 1.0.0 (December 2026)
 
 First release of the maintained version of Auto Rename Tag (formulahendry.auto-rename-tag 0.1.10, last released
