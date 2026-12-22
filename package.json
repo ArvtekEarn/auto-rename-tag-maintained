@@ -1,8 +1,8 @@
 {
     "name": "auto-rename-tag-maintained",
-    "displayName": "Auto Rename Tag (Maintained)",
-    "description": "Rename the closing tag as you rename the opening one, in PHP, Blade, Twig, Svelte, Astro, Vue, XML, Markdown, ERB, Razor, Jinja, Liquid and HTML/JSX. Maintained rewrite of Auto Rename Tag on VS Code's linked editing: undo works, no CPU spikes, multi-line tags, on Open VSX (Cursor, VSCodium, Windsurf).",
-    "version": "1.0.0",
+    "displayName": "Auto Rename Tag (Maintained) - HTML, XML, JSX, Vue, PHP",
+    "description": "Auto rename the closing HTML tag as you rename the opening one, and the other way round: HTML, XML, JSX, Vue, PHP, Blade, Twig, Svelte, Astro, Markdown, ERB, Razor, Jinja, Liquid. Maintained rewrite of Auto Rename Tag on VS Code's linked editing: undo works, multi-line tags, no language server process.",
+    "version": "1.0.1",
     "publisher": "arvtekearn",
     "author": {
         "name": "ArvtekEarn"
@@ -19,21 +19,7 @@
     "bugs": {
         "url": "https://github.com/ArvtekEarn/auto-rename-tag-maintained/issues"
     },
-    "keywords": [
-        "auto rename tag",
-        "rename tag",
-        "linked editing",
-        "html",
-        "xml",
-        "php",
-        "blade",
-        "svelte",
-        "astro",
-        "vue",
-        "twig",
-        "jsx",
-        "tag"
-    ],
+    "keywords": ["auto rename tag", "auto-rename-tag", "rename tag", "rename html tag", "html tag", "closing tag", "linked editing", "html", "xml", "php", "blade", "svelte", "astro", "vue", "twig", "jsx", "tag", "maintained"],
     "categories": [
         "Other",
         "Programming Languages"

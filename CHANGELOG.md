@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 (22 December 2026)
+- Store listing: clearer name, description and keywords, so the extension is easier to find. No code change.
+
 ## 1.0.0 (December 2026)
 
 First release of the maintained version of Auto Rename Tag (formulahendry.auto-rename-tag 0.1.10, last released
