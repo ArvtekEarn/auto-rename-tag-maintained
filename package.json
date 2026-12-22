@@ -1,6 +1,6 @@
 {
     "name": "auto-rename-tag-maintained",
-    "displayName": "Auto Rename Tag (Maintained) - HTML, XML, JSX, Vue, PHP",
+    "displayName": "Auto Rename Tag (Maintained)",
     "description": "Auto rename the closing HTML tag as you rename the opening one, and the other way round: HTML, XML, JSX, Vue, PHP, Blade, Twig, Svelte, Astro, Markdown, ERB, Razor, Jinja, Liquid. Maintained rewrite of Auto Rename Tag on VS Code's linked editing: undo works, multi-line tags, no language server process.",
     "version": "1.0.1",
     "publisher": "arvtekearn",

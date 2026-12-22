@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.0.1 (22 December 2026)
-- Store listing: clearer name, description and keywords, so the extension is easier to find. No code change.
+- Store listing: clearer description and keywords, so the extension is easier to find. No code change.
 
 ## 1.0.0 (December 2026)
 
